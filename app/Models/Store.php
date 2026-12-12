@@ -31,6 +31,19 @@ class Store extends Model
         return $earth * 2 * atan2(sqrt($a), sqrt(1 - $a));
     }
 
+    public function logoUrl()
+    {
+        if (! $this->logo) {
+            return null;
+        }
+
+        if (str_starts_with($this->logo, 'seed/')) {
+            return asset('images/'.$this->logo);
+        }
+
+        return asset('uploads/store/'.$this->logo);
+    }
+
     public function mapsUrl()
     {
         return 'https://www.google.com/maps/dir/?api=1&destination='.$this->latitude.','.$this->longitude;

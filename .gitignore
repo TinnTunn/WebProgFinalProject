@@ -26,3 +26,5 @@ Thumbs.db
 !/public/uploads/menu/.gitkeep
 /public/uploads/store/*
 !/public/uploads/store/.gitkeep
+
+/_foto_asli

@@ -11,7 +11,7 @@
             <article class="menu-card h-100">
                 <div class="menu-thumb">
                     @if ($menu->photo)
-                        <img src="{{ asset('uploads/menu/'.$menu->photo) }}" alt="{{ $menu->name }}">
+                        <img src="{{ $menu->photoUrl() }}" alt="{{ $menu->name }}">
                     @else
                         {{ $menu->category->name }}
                     @endif

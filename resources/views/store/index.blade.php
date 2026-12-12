@@ -29,7 +29,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-2">
                                 @if ($s->logo)
-                                    <img src="{{ asset('uploads/store/'.$s->logo) }}" alt="" class="store-logo">
+                                    <img src="{{ $s->logoUrl() }}" alt="" class="store-logo">
                                 @endif
                                 <span class="fw-semibold">{{ $s->name }}</span>
                             </div>

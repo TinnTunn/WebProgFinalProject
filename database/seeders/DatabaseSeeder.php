@@ -13,10 +13,61 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        if (User::count() > 0) {
-            return;
+        if (User::count() == 0) {
+            $this->seedData();
         }
 
+        $this->attachSeedImages();
+    }
+
+    private function attachSeedImages(): void
+    {
+        $storeFiles = [
+            'Warung Nasi Bu Sari' => 'warung-nasi-bu-sari',
+            'Roti & Kue Pak Budi' => 'roti-kue-pak-budi',
+            'Bakmi Mas Joko' => 'bakmi-mas-joko',
+            'Kopi & Donat Kak Dewi' => 'kopi-donat-kak-dewi',
+        ];
+
+        foreach ($storeFiles as $name => $file) {
+            $path = $this->findSeedImage('store', $file);
+            if ($path) {
+                Store::where('name', $name)->whereNull('logo')->update(['logo' => $path]);
+            }
+        }
+
+        $menuFiles = [
+            'Nasi Ayam Bakar' => 'nasi-ayam-bakar',
+            'Nasi Telur Balado' => 'nasi-telur-balado',
+            'Roti Sobek Cokelat' => 'roti-sobek-cokelat',
+            'Paket Kue Basah (isi 3)' => 'kue-basah',
+            'Bakmi Ayam' => 'bakmi-ayam',
+            'Pangsit Goreng (isi 5)' => 'pangsit-goreng',
+            'Donat Gula (isi 3)' => 'donat-gula',
+            'Es Kopi Susu' => 'es-kopi-susu',
+        ];
+
+        foreach ($menuFiles as $name => $file) {
+            $path = $this->findSeedImage('menu', $file);
+            if ($path) {
+                Menu::where('name', $name)->whereNull('photo')->update(['photo' => $path]);
+            }
+        }
+    }
+
+    private function findSeedImage($folder, $file)
+    {
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            if (file_exists(public_path("images/seed/$folder/$file.$ext"))) {
+                return "seed/$folder/$file.$ext";
+            }
+        }
+
+        return null;
+    }
+
+    private function seedData(): void
+    {
         User::create([
             'name' => 'Admin BinuSave',
             'email' => 'admin@binusave.test',

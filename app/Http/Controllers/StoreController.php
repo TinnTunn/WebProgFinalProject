@@ -131,7 +131,7 @@ class StoreController extends Controller
 
     private function deleteLogo($logo)
     {
-        if ($logo && file_exists(public_path('uploads/store/'.$logo))) {
+        if ($logo && ! str_starts_with($logo, 'seed/') && file_exists(public_path('uploads/store/'.$logo))) {
             unlink(public_path('uploads/store/'.$logo));
         }
     }

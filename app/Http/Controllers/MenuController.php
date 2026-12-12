@@ -156,7 +156,7 @@ class MenuController extends Controller
 
     private function deletePhoto($photo)
     {
-        if ($photo && file_exists(public_path('uploads/menu/'.$photo))) {
+        if ($photo && ! str_starts_with($photo, 'seed/') && file_exists(public_path('uploads/menu/'.$photo))) {
             unlink(public_path('uploads/menu/'.$photo));
         }
     }

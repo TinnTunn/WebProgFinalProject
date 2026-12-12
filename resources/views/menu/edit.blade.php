@@ -69,7 +69,7 @@
 
         <label for="menu_photo" class="form-label mt-3">{{ __('messages.photo') }} <span class="text-muted small">({{ __('messages.photo_hint_edit') }})</span></label>
         @if ($menu->photo)
-            <div class="mb-2"><img src="{{ asset('uploads/menu/'.$menu->photo) }}" alt="{{ $menu->name }}" class="menu-photo-preview"></div>
+            <div class="mb-2"><img src="{{ $menu->photoUrl() }}" alt="{{ $menu->name }}" class="menu-photo-preview"></div>
         @endif
         <input type="file" name="menu_photo" id="menu_photo" accept=".jpg,.jpeg,.png"
             class="form-control @error('menu_photo') is-invalid @enderror">

@@ -62,7 +62,7 @@
     <div class="col-12 col-md-6">
         <label for="store_logo" class="form-label">{{ __('messages.logo') }} <span class="text-muted small">({{ __('messages.logo_hint') }})</span></label>
         @if ($store && $store->logo)
-            <div class="mb-2"><img src="{{ asset('uploads/store/'.$store->logo) }}" alt="{{ $store->name }}" class="menu-photo-preview"></div>
+            <div class="mb-2"><img src="{{ $store->logoUrl() }}" alt="{{ $store->name }}" class="menu-photo-preview"></div>
         @endif
         <input type="file" name="store_logo" id="store_logo" accept=".jpg,.jpeg,.png"
             class="form-control @error('store_logo') is-invalid @enderror">

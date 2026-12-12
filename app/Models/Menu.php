@@ -31,6 +31,19 @@ class Menu extends Model
         return $this->hasMany(Order::class);
     }
 
+    public function photoUrl()
+    {
+        if (! $this->photo) {
+            return null;
+        }
+
+        if (str_starts_with($this->photo, 'seed/')) {
+            return asset('images/'.$this->photo);
+        }
+
+        return asset('uploads/menu/'.$this->photo);
+    }
+
     public function isAvailable()
     {
         return $this->stock > 0 && $this->pickup_end->isFuture();

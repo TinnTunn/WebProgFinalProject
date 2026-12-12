@@ -100,7 +100,7 @@
                     <article class="menu-card h-100 d-flex flex-column">
                         <div class="menu-thumb">
                             @if ($m->photo)
-                                <img src="{{ asset('uploads/menu/'.$m->photo) }}" alt="{{ $m->name }}">
+                                <img src="{{ $m->photoUrl() }}" alt="{{ $m->name }}">
                             @else
                                 {{ $m->category->name }}
                             @endif
@@ -110,7 +110,7 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2 small fw-semibold text-muted">
                                     @if ($m->store->logo)
-                                        <img src="{{ asset('uploads/store/'.$m->store->logo) }}" alt="" class="store-logo">
+                                        <img src="{{ $m->store->logoUrl() }}" alt="" class="store-logo">
                                     @endif
                                     <span>{{ $m->store->name }} &middot; {{ $m->store->area }}</span>
                                 </div>
