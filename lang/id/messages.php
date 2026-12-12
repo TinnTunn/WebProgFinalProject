@@ -185,5 +185,6 @@ return [
     'error_403' => 'Kamu tidak punya akses ke halaman ini.',
     'error_404' => 'Halaman atau data yang kamu cari tidak ditemukan.',
     'error_419' => 'Sesi kamu sudah habis. Silakan muat ulang halaman dan coba lagi.',
+    'error_429' => 'Terlalu banyak percobaan. Tunggu 1 menit lalu coba lagi.',
     'back_home' => 'Kembali ke Beranda',
 ];

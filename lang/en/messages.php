@@ -185,5 +185,6 @@ return [
     'error_403' => 'You do not have access to this page.',
     'error_404' => 'The page or data you are looking for was not found.',
     'error_419' => 'Your session has expired. Please reload the page and try again.',
+    'error_429' => 'Too many attempts. Please wait 1 minute and try again.',
     'back_home' => 'Back to Home',
 ];

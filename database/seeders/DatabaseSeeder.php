@@ -17,7 +17,35 @@ class DatabaseSeeder extends Seeder
             $this->seedData();
         }
 
+        $this->seedTestAccounts();
         $this->attachSeedImages();
+    }
+
+    private function seedTestAccounts(): void
+    {
+        User::firstOrCreate(['email' => 'usertest@binusave.test'], [
+            'name' => 'User Test',
+            'phone' => '081200000030',
+            'password' => 'password123',
+            'role' => 'pembeli',
+        ]);
+
+        $owner = User::firstOrCreate(['email' => 'bisnis@binusave.test'], [
+            'name' => 'Pemilik Bisnis',
+            'phone' => '081200000031',
+            'password' => 'password123',
+            'role' => 'penjual',
+        ]);
+
+        Store::firstOrCreate(['user_id' => $owner->id], [
+            'name' => 'Toko Uji Coba',
+            'address' => 'Jl. Kyai H. Syahdan No. 9',
+            'area' => 'Kemanggisan',
+            'latitude' => -6.2006000,
+            'longitude' => 106.7820000,
+            'phone' => $owner->phone,
+            'description' => 'Toko untuk uji coba pengguna. Silakan tambah menu sendiri.',
+        ]);
     }
 
     private function attachSeedImages(): void

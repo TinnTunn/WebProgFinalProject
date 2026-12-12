@@ -79,6 +79,8 @@ php artisan serve
 | Mitra: Kopi & Donat Kak Dewi (Slipi) | dewi@binusave.test |
 | Pembeli | andi@binusave.test |
 | Pembeli | citra@binusave.test |
+| Uji coba pengguna: Pembeli | usertest@binusave.test |
+| Uji coba pengguna: Mitra (Toko Uji Coba, Kemanggisan) | bisnis@binusave.test |
 
 ## Alur transaksi (pickup)
 
