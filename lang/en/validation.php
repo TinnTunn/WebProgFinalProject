@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'custom' => [
+        'menu_pickup_end' => [
+            'after' => 'The pickup end time must be after the pickup start time and later than now.',
+        ],
+    ],
+
+    'attributes' => [
+        'menu_pickup_start' => 'pickup start time',
+        'menu_pickup_end' => 'pickup end time',
+        'store_name' => 'store name',
+        'store_address' => 'address',
+        'store_area' => 'area',
+        'store_latitude' => 'latitude',
+        'store_longitude' => 'longitude',
+        'store_owner' => 'store owner',
+        'store_phone' => 'store phone',
+        'store_description' => 'description',
+        'store_logo' => 'store logo',
+        'lat' => 'location',
+        'lng' => 'location',
+        'radius' => 'radius',
+        'area' => 'area',
+        'name' => 'name',
+        'email' => 'email',
+        'password' => 'password',
+        'password_confirmation' => 'password confirmation',
+        'phone' => 'phone number',
+        'menu_name' => 'menu name',
+        'menu_category' => 'category',
+        'menu_normal_price' => 'normal price',
+        'menu_price' => 'surplus price',
+        'menu_stock' => 'stock',
+        'menu_description' => 'description',
+        'menu_photo' => 'menu photo',
+        'category_name' => 'category name',
+        'user_name' => 'name',
+        'user_email' => 'email',
+        'user_password' => 'password',
+        'user_role' => 'role',
+        'user_phone' => 'phone number',
+        'order_qty' => 'portions',
+        'order_note' => 'note',
+    ],
+];

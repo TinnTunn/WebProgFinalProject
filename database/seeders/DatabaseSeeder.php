@@ -1,0 +1,134 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Category;
+use App\Models\Menu;
+use App\Models\Order;
+use App\Models\Store;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        if (User::count() > 0) {
+            return;
+        }
+
+        User::create([
+            'name' => 'Admin BinuSave',
+            'email' => 'admin@binusave.test',
+            'phone' => '081200000001',
+            'password' => 'password123',
+            'role' => 'admin',
+        ]);
+
+        $sellers = [];
+        foreach ([['Bu Sari', 'sari'], ['Pak Budi', 'budi'], ['Mas Joko', 'joko'], ['Kak Dewi', 'dewi']] as $i => $s) {
+            $sellers[] = User::create([
+                'name' => $s[0],
+                'email' => $s[1].'@binusave.test',
+                'phone' => '08120000001'.$i,
+                'password' => 'password123',
+                'role' => 'penjual',
+            ]);
+        }
+
+        $andi = User::create([
+            'name' => 'Andi',
+            'email' => 'andi@binusave.test',
+            'phone' => '081200000020',
+            'password' => 'password123',
+            'role' => 'pembeli',
+        ]);
+
+        User::create([
+            'name' => 'Citra',
+            'email' => 'citra@binusave.test',
+            'phone' => '081200000021',
+            'password' => 'password123',
+            'role' => 'pembeli',
+        ]);
+
+        $storeData = [
+            ['Warung Nasi Bu Sari', 'Jl. Kemanggisan Raya No. 12', 'Kemanggisan', -6.1957000, 106.7868000, 'Nasi rames dan lauk rumahan.'],
+            ['Roti & Kue Pak Budi', 'Jl. Palmerah Utara No. 45', 'Palmerah', -6.2074000, 106.7975000, 'Roti, kue basah, dan pastry.'],
+            ['Bakmi Mas Joko', 'Jl. Kebon Jeruk Raya No. 88', 'Kebon Jeruk', -6.1917000, 106.7695000, 'Bakmi ayam dan pangsit.'],
+            ['Kopi & Donat Kak Dewi', 'Jl. S. Parman No. 7', 'Slipi', -6.1993000, 106.8000000, 'Kopi, donat, dan roti isi.'],
+        ];
+
+        $stores = [];
+        foreach ($storeData as $i => $d) {
+            $stores[] = Store::create([
+                'user_id' => $sellers[$i]->id,
+                'name' => $d[0],
+                'address' => $d[1],
+                'area' => $d[2],
+                'latitude' => $d[3],
+                'longitude' => $d[4],
+                'phone' => $sellers[$i]->phone,
+                'description' => $d[5],
+            ]);
+        }
+
+        $nasi = Category::create(['name' => 'Nasi & Lauk']);
+        $roti = Category::create(['name' => 'Roti & Kue']);
+        $mie = Category::create(['name' => 'Mie']);
+        $minum = Category::create(['name' => 'Minuman']);
+        Category::create(['name' => 'Buah & Salad']);
+
+        $menus = [
+            [0, $nasi, 'Nasi Ayam Bakar', 22000, 12000, 6, 1],
+            [0, $nasi, 'Nasi Telur Balado', 15000, 8000, 8, 1],
+            [1, $roti, 'Roti Sobek Cokelat', 18000, 9000, 5, 2],
+            [1, $roti, 'Paket Kue Basah (isi 3)', 12000, 6000, 10, 2],
+            [2, $mie, 'Bakmi Ayam', 20000, 11000, 4, 1],
+            [2, $mie, 'Pangsit Goreng (isi 5)', 15000, 7000, 6, 1],
+            [3, $roti, 'Donat Gula (isi 3)', 15000, 7500, 9, 3],
+            [3, $minum, 'Es Kopi Susu', 18000, 10000, 5, 3],
+        ];
+
+        foreach ($menus as $m) {
+            $start = now()->addHours($m[6])->startOfHour();
+
+            Menu::create([
+                'store_id' => $stores[$m[0]]->id,
+                'category_id' => $m[1]->id,
+                'name' => $m[2],
+                'description' => 'Masih layak makan, dibuat hari ini.',
+                'normal_price' => $m[3],
+                'price' => $m[4],
+                'stock' => $m[5],
+                'pickup_start' => $start,
+                'pickup_end' => $start->copy()->addHour(),
+            ]);
+        }
+
+        $menu1 = Menu::first();
+        Order::create([
+            'code' => 'BS-DEMO01',
+            'user_id' => $andi->id,
+            'menu_id' => $menu1->id,
+            'qty' => 2,
+            'price' => $menu1->price,
+            'total' => $menu1->price * 2,
+            'status' => 'diambil',
+        ]);
+        $menu1->decrement('stock', 2);
+
+        $menu2 = Menu::find(3);
+        Order::create([
+            'code' => 'BS-DEMO02',
+            'user_id' => $andi->id,
+            'menu_id' => $menu2->id,
+            'qty' => 1,
+            'price' => $menu2->price,
+            'total' => $menu2->price,
+            'status' => 'menunggu',
+            'note' => 'Saya ambil sepulang kuliah',
+        ]);
+        $menu2->decrement('stock', 1);
+    }
+}

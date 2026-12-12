@@ -1,0 +1,79 @@
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #031D3E; background: #F2F4F7; }
+a { color: #0066E8; }
+a:hover { color: #0047B3; }
+.text-muted { color: #5B6577 !important; }
+.text-blue { color: #0066E8; }
+.text-save { color: #1E6B3E; font-weight: 700; }
+.alert { border-radius: 12px; }
+
+.btn { border-radius: 12px; font-weight: 700; padding: .6rem 1.1rem; }
+.btn-sm { border-radius: 10px; padding: .4rem .8rem; }
+.btn-lg { padding: .85rem 1.5rem; font-size: 1rem; }
+.btn-primary { background: #0066E8; border-color: #0066E8; }
+.btn-primary:hover, .btn-primary:focus { background: #0047B3; border-color: #0047B3; }
+.btn-dark { background: #031D3E; border-color: #031D3E; }
+.btn-outline-secondary { color: #031D3E; border-color: #A3AEBD; background: #fff; }
+.btn-outline-secondary:hover { color: #031D3E; border-color: #8C98A8; background: #F2F4F7; }
+.btn-outline-danger { color: #A4261E; border-color: #E8B4B0; background: #fff; }
+.btn-outline-danger:hover { color: #fff; background: #A4261E; border-color: #A4261E; }
+
+.form-control, .form-select { border-radius: 12px; border-color: #A3AEBD; min-height: 46px; color: #031D3E; }
+textarea.form-control { min-height: auto; }
+.form-control:focus, .form-select:focus { border-color: #0066E8; box-shadow: 0 0 0 .2rem rgba(0, 102, 232, .15); }
+.form-label { font-weight: 600; font-size: .9rem; color: #4A5568; }
+
+.bs-navbar { background: #fff; border-bottom: 1px solid #BAC4D0; box-shadow: 0 1px 3px rgba(3, 29, 62, .05); }
+.bs-navbar .navbar-brand img { height: 40px; width: auto; }
+.bs-navbar .nav-link { color: #4A5568; font-weight: 500; border-radius: 10px; padding: .55rem .9rem !important; }
+.bs-navbar .nav-link.active { background: #EEF4FE; color: #0066E8; font-weight: 600; }
+.lang-toggle { display: inline-flex; background: #E9EDF2; border-radius: 10px; padding: 3px; }
+.lang-toggle a { padding: .35rem .7rem; border-radius: 8px; font-size: .8rem; font-weight: 700; color: #5B6577; text-decoration: none; }
+.lang-toggle a.active { background: #fff; color: #031D3E; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #031D3E; color: #fff; font-weight: 700; font-size: .875rem; display: inline-flex; align-items: center; justify-content: center; }
+
+.box { background: #fff; border: 1.5px solid #94A0B2; border-radius: 18px; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); }
+.page-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.hero-title { font-size: clamp(2.4rem, 5vw, 3.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; }
+.hero-text { font-size: 1.125rem; line-height: 1.65; color: #4A5568; max-width: 540px; }
+
+.rules { background: #031D3E; color: #fff; border-radius: 20px; padding: 2rem; }
+.rules .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: #9DB8E8; }
+.rules .num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #0066E8; font-weight: 800; font-size: .875rem; display: flex; align-items: center; justify-content: center; }
+.rules p { color: #C9D6EE; margin: 0; font-size: .875rem; }
+.rules .foot { border-top: 1px solid #23395C; padding-top: 1rem; color: #C9D6EE; font-size: .875rem; }
+
+.menu-card { background: #fff; border: 1.5px solid #94A0B2; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); }
+.menu-card .border-top { border-color: #AEB8C6 !important; }
+.menu-thumb { height: 168px; background: #EEF4FE; border-bottom: 1px solid #AEB8C6; display: flex; align-items: center; justify-content: center; color: #0047B3; font-weight: 600; }
+.menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.menu-name { font-size: 1.2rem; font-weight: 700; margin: .15rem 0 0; }
+.info-tile { background: #F7F9FB; border: 1px solid #AEB8C6; border-radius: 10px; padding: .55rem .6rem; height: 100%; }
+.info-tile small { display: block; color: #5B6577; font-size: .75rem; }
+.info-tile strong { font-size: .9rem; white-space: nowrap; }
+.price { font-size: 1.4rem; font-weight: 800; color: #0066E8; line-height: 1.1; }
+.store-logo { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
+
+.table-wrap { background: #fff; border: 1.5px solid #94A0B2; border-radius: 14px; overflow-x: auto; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); }
+.table { margin: 0; color: #031D3E; }
+.table thead th { background: #F2F4F7; color: #4A5568; font-size: .8rem; font-weight: 700; border-bottom: 1px solid #BAC4D0; white-space: nowrap; }
+.table td, .table th { padding: .85rem 1rem; vertical-align: middle; border-color: #AEB8C6; }
+.table tbody tr:last-child td, .table tbody tr:last-child th { border-bottom: 0; }
+.status-menunggu { background: #FFF4D6 !important; color: #7A4F00 !important; font-weight: 700; }
+.status-diambil { background: #E3F4EA !important; color: #1E6B3E !important; font-weight: 700; }
+.status-dibatalkan { background: #FDE8E7 !important; color: #A4261E !important; font-weight: 700; }
+.stock-ok { color: #1E6B3E; font-weight: 700; }
+.stock-out { color: #A4261E; font-weight: 700; }
+
+.stat-card { background: #fff; border: 1.5px solid #94A0B2; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); border-radius: 14px; padding: 1.25rem; height: 100%; }
+.stat-card.primary { background: #0066E8; border-color: #0066E8; color: #fff; }
+.stat-card .label { font-size: .875rem; font-weight: 600; }
+.stat-card .value { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+
+.code-box { border: 2px dashed #0066E8; background: #EEF4FE; border-radius: 14px; padding: 1rem; text-align: center; }
+.code-box .code { font-size: 2rem; font-weight: 800; letter-spacing: .15em; }
+.site-footer { background: #fff; border-top: 1px solid #BAC4D0; }
+.menu-photo-preview { height: 90px; border-radius: 10px; }
+.fw-semibold { font-weight: 600 !important; }
+.success-icon { width: 48px; height: 48px; border-radius: 50%; background: #031D3E; display: inline-flex; align-items: center; justify-content: center; }
+.order-card { background: #fff; border: 1.5px solid #94A0B2; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); border-radius: 16px; overflow: hidden; }
+.order-card .status-bar { padding: .5rem 1rem; font-size: .85rem; }
