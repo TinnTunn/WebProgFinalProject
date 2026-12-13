@@ -59,7 +59,7 @@ class MenuController extends Controller
             'menu_pickup_start' => 'required|date',
             'menu_pickup_end' => 'required|date|after:menu_pickup_start|after:now',
             'menu_description' => 'nullable|string|max:255',
-            'menu_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'menu_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
         ]);
 
         $photo = null;
@@ -112,7 +112,7 @@ class MenuController extends Controller
             'menu_pickup_start' => 'required|date',
             'menu_pickup_end' => 'required|date|after:menu_pickup_start',
             'menu_description' => 'nullable|string|max:255',
-            'menu_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'menu_photo' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
         ]);
 
         $photo = $menu->photo;

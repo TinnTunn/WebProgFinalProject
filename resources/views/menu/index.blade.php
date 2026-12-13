@@ -34,7 +34,16 @@
                     @forelse ($menus as $m)
                         <tr>
                             <th scope="row">{{ $loop->iteration }}</th>
-                            <td class="fw-semibold">{{ $m->name }}</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="table-thumb">
+                                        @if ($m->photo)
+                                            <img src="{{ $m->photoUrl() }}" alt="{{ $m->name }}">
+                                        @endif
+                                    </div>
+                                    <span class="fw-semibold">{{ $m->name }}</span>
+                                </div>
+                            </td>
                             <td>{{ $m->category->name }}</td>
                             <td class="text-nowrap">
                                 Rp {{ number_format($m->price, 0, ',', '.') }}

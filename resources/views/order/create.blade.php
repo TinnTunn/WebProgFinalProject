@@ -9,8 +9,9 @@
     <div class="row g-4">
         <div class="col-12 col-md-5">
             <article class="menu-card h-100">
-                <div class="menu-thumb">
+                <div class="menu-thumb lg">
                     @if ($menu->photo)
+                        <div class="photo-bg" style="background-image: url('{{ $menu->photoUrl() }}')"></div>
                         <img src="{{ $menu->photoUrl() }}" alt="{{ $menu->name }}">
                     @else
                         {{ $menu->category->name }}

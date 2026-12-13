@@ -104,7 +104,8 @@ return [
     'pickup_end' => 'Selesai ambil',
     'pickup_hint' => 'Pembeli datang mengambil sendiri ke toko di rentang waktu ini.',
     'photo' => 'Foto',
-    'photo_hint' => 'opsional, JPG/PNG maks. 2 MB',
+    'photo_hint' => 'opsional, JPG/PNG maks. 5 MB',
+    'no_photo' => 'Belum ada foto',
     'photo_hint_edit' => 'kosongkan jika tidak diganti',
     'available' => 'Tersedia',
     'sold_out' => 'Habis',
@@ -126,7 +127,7 @@ return [
     'see_map' => 'Lihat di peta',
     'coordinates_hint' => 'Koordinat dipakai untuk menghitung jarak ke pembeli. Tekan "Lokasi saya" saat berada di toko, atau salin dari Google Maps (klik kanan pada titik toko).',
     'logo' => 'Logo toko',
-    'logo_hint' => 'opsional, JPG/PNG maks. 1 MB',
+    'logo_hint' => 'opsional, JPG/PNG maks. 5 MB',
 
     'category_title' => 'Kategori Menu',
     'category_add' => 'Tambah Kategori',

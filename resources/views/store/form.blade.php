@@ -61,10 +61,15 @@
 
     <div class="col-12 col-md-6">
         <label for="store_logo" class="form-label">{{ __('messages.logo') }} <span class="text-muted small">({{ __('messages.logo_hint') }})</span></label>
-        @if ($store && $store->logo)
-            <div class="mb-2"><img src="{{ $store->logoUrl() }}" alt="{{ $store->name }}" class="menu-photo-preview"></div>
-        @endif
-        <input type="file" name="store_logo" id="store_logo" accept=".jpg,.jpeg,.png"
+        <div class="photo-frame square mb-2" id="store_logo_preview">
+            @if ($store && $store->logo)
+                <div class="photo-bg" style="background-image: url('{{ $store->logoUrl() }}')"></div>
+                <img src="{{ $store->logoUrl() }}" alt="{{ $store->name }}">
+            @else
+                {{ __('messages.no_photo') }}
+            @endif
+        </div>
+        <input type="file" name="store_logo" id="store_logo" accept=".jpg,.jpeg,.png" data-preview="store_logo_preview"
             class="form-control @error('store_logo') is-invalid @enderror">
         @error('store_logo') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>

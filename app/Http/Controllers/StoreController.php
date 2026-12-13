@@ -113,7 +113,7 @@ class StoreController extends Controller
             ],
             'store_phone' => 'nullable|numeric|digits_between:9,15',
             'store_description' => 'nullable|string|max:255',
-            'store_logo' => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
+            'store_logo' => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
         ];
     }
 

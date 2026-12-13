@@ -68,10 +68,15 @@
         @error('menu_description') <div class="invalid-feedback">{{ $message }}</div> @enderror
 
         <label for="menu_photo" class="form-label mt-3">{{ __('messages.photo') }} <span class="text-muted small">({{ __('messages.photo_hint_edit') }})</span></label>
-        @if ($menu->photo)
-            <div class="mb-2"><img src="{{ $menu->photoUrl() }}" alt="{{ $menu->name }}" class="menu-photo-preview"></div>
-        @endif
-        <input type="file" name="menu_photo" id="menu_photo" accept=".jpg,.jpeg,.png"
+        <div class="photo-frame mb-2" id="menu_photo_preview">
+            @if ($menu->photo)
+                <div class="photo-bg" style="background-image: url('{{ $menu->photoUrl() }}')"></div>
+                <img src="{{ $menu->photoUrl() }}" alt="{{ $menu->name }}">
+            @else
+                {{ __('messages.no_photo') }}
+            @endif
+        </div>
+        <input type="file" name="menu_photo" id="menu_photo" accept=".jpg,.jpeg,.png" data-preview="menu_photo_preview"
             class="form-control @error('menu_photo') is-invalid @enderror">
         @error('menu_photo') <div class="invalid-feedback">{{ $message }}</div> @enderror
 

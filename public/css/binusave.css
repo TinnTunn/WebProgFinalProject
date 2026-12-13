@@ -44,8 +44,11 @@ textarea.form-control { min-height: auto; }
 
 .menu-card { background: #fff; border: 1.5px solid #94A0B2; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); }
 .menu-card .border-top { border-color: #AEB8C6 !important; }
-.menu-thumb { height: 168px; background: #EEF4FE; border-bottom: 1px solid #AEB8C6; display: flex; align-items: center; justify-content: center; color: #0047B3; font-weight: 600; }
-.menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.menu-thumb { position: relative; height: 200px; background: #EEF4FE; border-bottom: 1px solid #AEB8C6; display: flex; align-items: center; justify-content: center; color: #0047B3; font-weight: 600; overflow: hidden; flex-shrink: 0; }
+.menu-thumb.lg { height: 280px; }
+.photo-bg { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(16px) brightness(.85); }
+.menu-thumb img, .photo-frame img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.table-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .menu-name { font-size: 1.2rem; font-weight: 700; margin: .15rem 0 0; }
 .info-tile { background: #F7F9FB; border: 1px solid #AEB8C6; border-radius: 10px; padding: .55rem .6rem; height: 100%; }
 .info-tile small { display: block; color: #5B6577; font-size: .75rem; }
@@ -72,7 +75,9 @@ textarea.form-control { min-height: auto; }
 .code-box { border: 2px dashed #0066E8; background: #EEF4FE; border-radius: 14px; padding: 1rem; text-align: center; }
 .code-box .code { font-size: 2rem; font-weight: 800; letter-spacing: .15em; }
 .site-footer { background: #fff; border-top: 1px solid #BAC4D0; }
-.menu-photo-preview { height: 90px; border-radius: 10px; }
+.photo-frame { position: relative; width: 100%; max-width: 360px; height: 200px; background: #EEF4FE; border: 1.5px solid #94A0B2; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #0047B3; font-size: .85rem; font-weight: 600; }
+.photo-frame.square { width: 120px; height: 120px; }
+.table-thumb { width: 48px; height: 48px; flex-shrink: 0; background: #EEF4FE; border: 1px solid #AEB8C6; border-radius: 10px; overflow: hidden; }
 .fw-semibold { font-weight: 600 !important; }
 .success-icon { width: 48px; height: 48px; border-radius: 50%; background: #031D3E; display: inline-flex; align-items: center; justify-content: center; }
 .order-card { background: #fff; border: 1.5px solid #94A0B2; box-shadow: 0 2px 6px rgba(3, 29, 62, .08); border-radius: 16px; overflow: hidden; }

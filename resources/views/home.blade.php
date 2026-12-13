@@ -100,6 +100,7 @@
                     <article class="menu-card h-100 d-flex flex-column">
                         <div class="menu-thumb">
                             @if ($m->photo)
+                                <div class="photo-bg" style="background-image: url('{{ $m->photoUrl() }}')"></div>
                                 <img src="{{ $m->photoUrl() }}" alt="{{ $m->name }}">
                             @else
                                 {{ $m->category->name }}

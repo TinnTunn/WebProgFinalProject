@@ -104,7 +104,8 @@ return [
     'pickup_end' => 'Pickup until',
     'pickup_hint' => 'Buyers come to the store to pick up their order within this time.',
     'photo' => 'Photo',
-    'photo_hint' => 'optional, JPG/PNG max. 2 MB',
+    'photo_hint' => 'optional, JPG/PNG max. 5 MB',
+    'no_photo' => 'No photo yet',
     'photo_hint_edit' => 'leave empty to keep the current photo',
     'available' => 'Available',
     'sold_out' => 'Sold out',
@@ -126,7 +127,7 @@ return [
     'see_map' => 'View on map',
     'coordinates_hint' => 'Coordinates are used to calculate the distance to buyers. Press "My location" while at the store, or copy them from Google Maps (right-click on the store).',
     'logo' => 'Store logo',
-    'logo_hint' => 'optional, JPG/PNG max. 1 MB',
+    'logo_hint' => 'optional, JPG/PNG max. 5 MB',
 
     'category_title' => 'Menu Categories',
     'category_add' => 'Add Category',

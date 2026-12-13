@@ -24,6 +24,26 @@
     </footer>
 
     <script src="{{ asset('bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js') }}"></script>
+    <script>
+        document.querySelectorAll('input[type=file][data-preview]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                var frame = document.getElementById(input.dataset.preview);
+                var file = input.files[0];
+                if (!frame || !file || !file.type.startsWith('image/')) {
+                    return;
+                }
+                var url = URL.createObjectURL(file);
+                var bg = document.createElement('div');
+                bg.className = 'photo-bg';
+                bg.style.backgroundImage = 'url(' + url + ')';
+                var img = document.createElement('img');
+                img.src = url;
+                frame.innerHTML = '';
+                frame.appendChild(bg);
+                frame.appendChild(img);
+            });
+        });
+    </script>
     @stack('scripts')
 </body>
 </html>
