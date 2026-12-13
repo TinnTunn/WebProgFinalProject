@@ -26,11 +26,6 @@ class Menu extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function orders()
-    {
-        return $this->hasMany(Order::class);
-    }
-
     public function photoUrl()
     {
         if (! $this->photo) {
@@ -58,7 +53,6 @@ class Menu extends Model
         return round((1 - $this->price / $this->normal_price) * 100);
     }
 
-    // contoh: "20:00–21:00"
     public function pickupWindow()
     {
         return $this->pickup_start->format('H:i').'–'.$this->pickup_end->format('H:i');

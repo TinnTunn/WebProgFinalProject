@@ -26,7 +26,6 @@ return [
         'name' => 'name',
         'email' => 'email',
         'password' => 'password',
-        'password_confirmation' => 'password confirmation',
         'phone' => 'phone number',
         'menu_name' => 'menu name',
         'menu_category' => 'category',

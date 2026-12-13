@@ -18,7 +18,24 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->seedTestAccounts();
+        $this->extendDemoMenus();
         $this->attachSeedImages();
+    }
+
+    private function extendDemoMenus(): void
+    {
+        $demoStores = ['Warung Nasi Bu Sari', 'Roti & Kue Pak Budi', 'Bakmi Mas Joko', 'Kopi & Donat Kak Dewi'];
+
+        $menus = Menu::whereHas('store', fn ($q) => $q->whereIn('name', $demoStores))
+            ->where('pickup_end', '<', now()->addMonth())
+            ->get();
+
+        foreach ($menus as $menu) {
+            $menu->update([
+                'pickup_start' => now()->setTime($menu->pickup_start->hour, 0),
+                'pickup_end' => now()->addMonths(6)->setTime($menu->pickup_end->hour, 0),
+            ]);
+        }
     }
 
     private function seedTestAccounts(): void
@@ -170,7 +187,6 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($menus as $m) {
-            $start = now()->addHours($m[6])->startOfHour();
 
             Menu::create([
                 'store_id' => $stores[$m[0]]->id,
@@ -180,8 +196,8 @@ class DatabaseSeeder extends Seeder
                 'normal_price' => $m[3],
                 'price' => $m[4],
                 'stock' => $m[5],
-                'pickup_start' => $start,
-                'pickup_end' => $start->copy()->addHour(),
+                'pickup_start' => now()->setTime(16 + $m[6], 0),
+                'pickup_end' => now()->addMonths(6)->setTime(17 + $m[6], 0),
             ]);
         }
 

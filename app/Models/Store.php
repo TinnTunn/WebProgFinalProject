@@ -18,7 +18,6 @@ class Store extends Model
         return $this->hasMany(Menu::class);
     }
 
-    // jarak lurus (km) dari titik lat/lng pengguna, rumus haversine
     public function distanceTo($lat, $lng)
     {
         $earth = 6371;

@@ -64,7 +64,7 @@ php artisan serve
 
 5. Buka <http://127.0.0.1:8000>.
 
-> Menu contoh punya waktu ambil 1–4 jam dari waktu seeder dijalankan. Kalau beranda sudah kosong, jalankan lagi `php artisan migrate:fresh --seed`.
+> Menu contoh berlaku 6 bulan sejak seeder dijalankan (jam ambil tampil 17:00–20:00), jadi bisa dipakai untuk uji coba. Setiap `db:seed` atau deploy akan memperpanjangnya lagi bila sisa waktunya kurang dari sebulan.
 > Toko contoh berada di sekitar Kemanggisan, Palmerah, Kebon Jeruk, dan Slipi (Jakarta Barat). Nama toko dan alamatnya fiktif untuk demo.
 > Fitur lokasi browser hanya jalan di `localhost`/`127.0.0.1` atau situs HTTPS.
 
@@ -97,7 +97,7 @@ app/Http/Middleware/    CekRole.php, SetLocale.php
 app/Models/             User, Store, Category, Menu, Order
 lang/id, lang/en        messages.php (teks UI), validation.php (pesan validasi)
 public/css/binusave.css warna & gaya mengikuti desain BinuSave
-public/images/          logo BinuSave
+public/images/          logo BinuSave, foto contoh menu & toko (seed/)
 public/uploads/         foto menu (menu/) dan logo toko (store/)
 resources/views/        layout, home, menu, order, store, category, user, report
 routes/web.php          semua route + middleware role

@@ -2,11 +2,11 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "binusave/app",
     "type": "project",
-    "description": "BinuSave - Pemesanan makanan surplus kantin kampus (Laravel 12, Bootstrap 5, MySQL).",
+    "description": "BinuSave - Pemesanan makanan surplus dari toko sekitar dengan sistem pickup (Laravel 12, Bootstrap 5, MySQL).",
     "keywords": [
         "laravel",
         "food-waste",
-        "kantin",
+        "pickup",
         "bootstrap"
     ],
     "license": "MIT",
@@ -25,13 +25,7 @@
     "autoload": {
         "psr-4": {
             "App\\": "app/",
-            "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -43,10 +37,6 @@
         ],
         "dev": [
             "@php artisan serve"
-        ],
-        "test": [
-            "@php artisan config:clear --ansi",
-            "@php artisan test"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

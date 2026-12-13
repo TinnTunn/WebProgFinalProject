@@ -1,82 +1,36 @@
 <?php
 
-/*
-| Pesan validasi Bahasa Indonesia.
-| Kunci yang tidak ada di sini otomatis memakai bahasa cadangan (Inggris).
-*/
-
 return [
-    'accepted' => ':attribute harus diterima.',
     'after' => ':attribute harus berupa tanggal setelah :date.',
-    'after_or_equal' => ':attribute harus berupa tanggal setelah atau sama dengan :date.',
-    'before' => ':attribute harus berupa tanggal sebelum :date.',
-    'before_or_equal' => ':attribute harus berupa tanggal sebelum atau sama dengan :date.',
     'between' => [
-        'array' => ':attribute harus memiliki :min sampai :max item.',
-        'file' => ':attribute harus berukuran antara :min sampai :max kilobita.',
         'numeric' => ':attribute harus bernilai antara :min sampai :max.',
-        'string' => ':attribute harus terdiri dari :min sampai :max karakter.',
     ],
-    'boolean' => ':attribute harus bernilai benar atau salah.',
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
-    'current_password' => 'Kata sandi saat ini salah.',
     'date' => ':attribute bukan tanggal yang valid.',
-    'date_format' => ':attribute tidak cocok dengan format :format.',
-    'different' => ':attribute dan :other harus berbeda.',
-    'digits' => ':attribute harus terdiri dari :digits digit.',
     'email' => ':attribute harus berupa alamat email yang valid.',
     'exists' => ':attribute yang dipilih tidak valid.',
-    'file' => ':attribute harus berupa berkas.',
-    'filled' => ':attribute wajib diisi.',
-    'gt' => [
-        'array' => ':attribute harus memiliki lebih dari :value item.',
-        'file' => ':attribute harus berukuran lebih dari :value kilobita.',
-        'numeric' => ':attribute harus lebih besar dari :value.',
-        'string' => ':attribute harus lebih dari :value karakter.',
-    ],
-    'gte' => [
-        'array' => ':attribute harus memiliki :value item atau lebih.',
-        'file' => ':attribute harus berukuran minimal :value kilobita.',
-        'numeric' => ':attribute harus lebih besar atau sama dengan :value.',
-        'string' => ':attribute harus minimal :value karakter.',
-    ],
     'image' => ':attribute harus berupa gambar.',
     'in' => ':attribute yang dipilih tidak valid.',
     'integer' => ':attribute harus berupa bilangan bulat.',
     'max' => [
-        'array' => ':attribute tidak boleh lebih dari :max item.',
         'file' => ':attribute tidak boleh lebih dari :max kilobita.',
         'numeric' => ':attribute tidak boleh lebih dari :max.',
         'string' => ':attribute tidak boleh lebih dari :max karakter.',
     ],
     'mimes' => ':attribute harus berupa berkas bertipe: :values.',
-    'mimetypes' => ':attribute harus berupa berkas bertipe: :values.',
     'min' => [
-        'array' => ':attribute harus memiliki minimal :min item.',
-        'file' => ':attribute harus berukuran minimal :min kilobita.',
         'numeric' => ':attribute minimal bernilai :min.',
         'string' => ':attribute minimal :min karakter.',
     ],
-    'not_in' => ':attribute yang dipilih tidak valid.',
     'numeric' => ':attribute harus berupa angka.',
-    'regex' => 'Format :attribute tidak valid.',
     'required' => ':attribute wajib diisi.',
-    'same' => ':attribute dan :other harus sama.',
-    'size' => [
-        'array' => ':attribute harus memiliki :size item.',
-        'file' => ':attribute harus berukuran :size kilobita.',
-        'numeric' => ':attribute harus bernilai :size.',
-        'string' => ':attribute harus terdiri dari :size karakter.',
-    ],
+    'required_with' => ':attribute wajib diisi jika :values diisi.',
     'string' => ':attribute harus berupa teks.',
     'unique' => ':attribute sudah digunakan.',
     'uploaded' => ':attribute gagal diunggah (periksa ukuran berkas).',
-    'url' => 'Format :attribute tidak valid.',
-
     'digits_between' => ':attribute harus terdiri dari :min sampai :max digit.',
     'lt' => [
         'numeric' => ':attribute harus lebih kecil dari :value.',
-        'string' => ':attribute harus kurang dari :value karakter.',
     ],
 
     'custom' => [
@@ -104,7 +58,6 @@ return [
         'name' => 'nama',
         'email' => 'email',
         'password' => 'kata sandi',
-        'password_confirmation' => 'konfirmasi kata sandi',
         'phone' => 'nomor HP',
         'menu_name' => 'nama menu',
         'menu_category' => 'kategori',
