@@ -13,6 +13,7 @@ Dibuat dengan **Laravel 12**, **MySQL**, dan **Bootstrap 5.0.2** (dipanggil dari
 - **Berbasis lokasi**: tombol *Lokasi saya* memakai lokasi browser, lalu menampilkan toko dalam radius 1/3/5/10 km beserta jaraknya, diurutkan dari yang terdekat. Tanpa izin lokasi, pembeli tetap bisa memilih area.
 - **Semua layanan pickup**: setiap menu punya jendela waktu ambil (misal 20:00–21:00). Pembeli mendapat kode ambil dan tombol **Petunjuk arah** ke Google Maps.
 - **Transaksi aman**: pemesanan memakai `DB::transaction` + `lockForUpdate`, jadi stok terakhir tidak bisa dibeli dua orang. Pesanan yang dibatalkan mengembalikan stok.
+- **Profil pengguna**: semua role bisa mengganti foto profil, nama, email, nomor HP, alamat, dan kata sandi (wajib memasukkan kata sandi lama).
 - **Laporan dampak** untuk admin: porsi terselamatkan, uang yang dihemat pembeli, dan pendapatan mitra.
 
 ## Role dan hak akses
@@ -21,6 +22,7 @@ Dibuat dengan **Laravel 12**, **MySQL**, dan **Bootstrap 5.0.2** (dipanggil dari
 |---|:--:|:--:|:--:|:--:|
 | Lihat & cari menu surplus di sekitar | ✅ | ✅ | ✅ | ✅ |
 | Daftar akun / login | ✅ | – | – | – |
+| Ubah profil, foto profil & kata sandi sendiri | – | ✅ | ✅ | ✅ |
 | Pesan menu, lihat & batalkan pesanan sendiri | – | ✅ | – | – |
 | CRUD menu surplus milik tokonya | – | – | ✅ | – |
 | Lihat pesanan masuk, tandai diambil / batalkan | – | – | ✅ | – |
@@ -92,14 +94,14 @@ php artisan serve
 ## Struktur penting
 
 ```
-app/Http/Controllers/   Auth, Home, Dashboard, Menu, Order, Store, Category, User, Report
+app/Http/Controllers/   Auth, Home, Dashboard, Profile, Menu, Order, Store, Category, User, Report
 app/Http/Middleware/    CekRole.php, SetLocale.php
 app/Models/             User, Store, Category, Menu, Order
 lang/id, lang/en        messages.php (teks UI), validation.php (pesan validasi)
 public/css/binusave.css warna & gaya mengikuti desain BinuSave
 public/images/          logo BinuSave, foto contoh menu & toko (seed/)
-public/uploads/         foto menu (menu/) dan logo toko (store/)
-resources/views/        layout, home, menu, order, store, category, user, report
+public/uploads/         foto menu (menu/), logo toko (store/), foto profil (avatar/)
+resources/views/        layout, home, profile, menu, order, store, category, user, report
 routes/web.php          semua route + middleware role
 ```
 

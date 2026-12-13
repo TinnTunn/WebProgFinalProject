@@ -53,17 +53,49 @@
                 </div>
 
                 @auth
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="avatar">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</span>
-                        <div class="lh-sm">
-                            <div class="fw-semibold small">{{ Auth::user()->name }}</div>
-                            <div class="text-muted" style="font-size: .75rem;">{{ __('messages.role_'.Auth::user()->role) }}</div>
+                    <div class="dropdown">
+                        <button type="button" class="user-chip {{ request()->is('profile') ? 'active' : '' }}" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="avatar">
+                                @if (Auth::user()->avatar)
+                                    <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}">
+                                @else
+                                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                @endif
+                            </span>
+                            <span class="lh-sm text-start">
+                                <span class="d-block user-chip-name">{{ Auth::user()->name }}</span>
+                                <span class="d-block user-chip-role">{{ __('messages.role_'.Auth::user()->role) }}</span>
+                            </span>
+                            <svg class="user-chip-caret" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end user-menu" aria-labelledby="userMenu">
+                            <div class="user-menu-head">
+                                <span class="avatar lg">
+                                    @if (Auth::user()->avatar)
+                                        <img src="{{ Auth::user()->avatarUrl() }}" alt="{{ Auth::user()->name }}">
+                                    @else
+                                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                    @endif
+                                </span>
+                                <span class="lh-sm">
+                                    <span class="d-block fw-bold">{{ Auth::user()->name }}</span>
+                                    <span class="d-block small text-muted text-break">{{ Auth::user()->email }}</span>
+                                </span>
+                            </div>
+                            <a href="/profile" class="dropdown-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                {{ __('messages.profile_title') }}
+                            </a>
+                            <form action="/logout" method="post">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    {{ __('messages.nav_logout') }}
+                                </button>
+                            </form>
                         </div>
                     </div>
-                    <form action="/logout" method="post" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('messages.nav_logout') }}</button>
-                    </form>
                 @else
                     <a href="/login" class="btn btn-sm btn-outline-secondary">{{ __('messages.nav_login') }}</a>
                     <a href="/register" class="btn btn-sm btn-primary">{{ __('messages.nav_register') }}</a>

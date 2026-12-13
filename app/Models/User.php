@@ -17,6 +17,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function avatarUrl()
+    {
+        return $this->avatar ? asset('uploads/avatar/'.$this->avatar) : null;
+    }
+
     public function store()
     {
         return $this->hasOne(Store::class);

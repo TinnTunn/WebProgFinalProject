@@ -11,8 +11,9 @@
 
     @include('layout.navbar')
 
+    @include('layout.alert')
+
     <div class="container py-4 py-lg-5 flex-grow-1">
-        @include('layout.alert')
 
         <div class="row">
             @yield('konten')
@@ -25,6 +26,10 @@
 
     <script src="{{ asset('bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js') }}"></script>
     <script>
+        document.querySelectorAll('.bs-toast').forEach(function (el) {
+            new bootstrap.Toast(el).show();
+        });
+
         document.querySelectorAll('input[type=file][data-preview]').forEach(function (input) {
             input.addEventListener('change', function () {
                 var frame = document.getElementById(input.dataset.preview);

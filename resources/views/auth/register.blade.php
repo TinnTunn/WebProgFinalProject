@@ -28,6 +28,11 @@
                     class="form-control @error('phone') is-invalid @enderror">
                 @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
 
+                <label for="address" class="form-label mt-3">{{ __('messages.address') }}</label>
+                <textarea name="address" id="address" rows="2" placeholder="{{ __('messages.address_placeholder') }}"
+                    class="form-control @error('address') is-invalid @enderror">{{ old('address') }}</textarea>
+                @error('address') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
                 <label for="password" class="form-label mt-3">{{ __('messages.password') }}</label>
                 <input type="password" name="password" id="password"
                     class="form-control @error('password') is-invalid @enderror">

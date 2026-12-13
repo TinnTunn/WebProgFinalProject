@@ -6,6 +6,7 @@ return [
         'numeric' => ':attribute harus bernilai antara :min sampai :max.',
     ],
     'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Kata sandi saat ini salah.',
     'date' => ':attribute bukan tanggal yang valid.',
     'email' => ':attribute harus berupa alamat email yang valid.',
     'exists' => ':attribute yang dipilih tidak valid.',
@@ -40,6 +41,15 @@ return [
     ],
 
     'attributes' => [
+        'address' => 'alamat',
+        'user_address' => 'alamat',
+        'profile_name' => 'nama',
+        'profile_email' => 'email',
+        'profile_phone' => 'nomor HP',
+        'profile_address' => 'alamat',
+        'profile_photo' => 'foto profil',
+        'current_password' => 'kata sandi saat ini',
+        'new_password' => 'kata sandi baru',
         'menu_pickup_start' => 'waktu mulai ambil',
         'menu_pickup_end' => 'waktu selesai ambil',
         'store_name' => 'nama toko',

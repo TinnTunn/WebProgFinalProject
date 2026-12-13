@@ -18,8 +18,28 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->seedTestAccounts();
+        $this->fillDemoAddresses();
         $this->extendDemoMenus();
         $this->attachSeedImages();
+    }
+
+    private function fillDemoAddresses(): void
+    {
+        $addresses = [
+            'admin@binusave.test' => 'Jl. Kyai H. Syahdan No. 9, Palmerah',
+            'sari@binusave.test' => 'Jl. Kemanggisan Raya No. 12, Kemanggisan',
+            'budi@binusave.test' => 'Jl. Palmerah Utara No. 45, Palmerah',
+            'joko@binusave.test' => 'Jl. Kebon Jeruk Raya No. 88, Kebon Jeruk',
+            'dewi@binusave.test' => 'Jl. S. Parman No. 7, Slipi',
+            'andi@binusave.test' => 'Jl. Anggrek Cakra No. 5, Kemanggisan',
+            'citra@binusave.test' => 'Jl. Rawa Belong No. 21, Palmerah',
+            'usertest@binusave.test' => 'Jl. Kemanggisan Ilir No. 10, Kemanggisan',
+            'bisnis@binusave.test' => 'Jl. Kyai H. Syahdan No. 9, Kemanggisan',
+        ];
+
+        foreach ($addresses as $email => $address) {
+            User::where('email', $email)->whereNull('address')->update(['address' => $address]);
+        }
     }
 
     private function extendDemoMenus(): void

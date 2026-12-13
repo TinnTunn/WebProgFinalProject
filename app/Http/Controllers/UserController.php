@@ -38,6 +38,7 @@ class UserController extends Controller
             'user_name' => 'required|string|max:100',
             'user_email' => 'required|email|max:100|unique:users,email',
             'user_phone' => 'nullable|numeric|digits_between:9,15',
+            'user_address' => 'required|string|max:255',
             'user_role' => 'required|in:admin,penjual,pembeli',
             'user_password' => 'required|min:8',
         ]);
@@ -46,6 +47,7 @@ class UserController extends Controller
             'name' => $request->user_name,
             'email' => $request->user_email,
             'phone' => $request->user_phone,
+            'address' => $request->user_address,
             'role' => $request->user_role,
             'password' => $request->user_password,
         ]);
@@ -68,6 +70,7 @@ class UserController extends Controller
             'user_name' => 'required|string|max:100',
             'user_email' => 'required|email|max:100|unique:users,email,'.$user->id,
             'user_phone' => 'nullable|numeric|digits_between:9,15',
+            'user_address' => 'required|string|max:255',
             'user_role' => 'required|in:admin,penjual,pembeli',
             'user_password' => 'nullable|min:8',
         ]);
@@ -80,6 +83,7 @@ class UserController extends Controller
             'name' => $request->user_name,
             'email' => $request->user_email,
             'phone' => $request->user_phone,
+            'address' => $request->user_address,
             'role' => $request->user_role,
         ];
 
@@ -102,6 +106,10 @@ class UserController extends Controller
 
         if (OrderModel::where('user_id', $user->id)->exists() || StoreModel::where('user_id', $user->id)->exists()) {
             return redirect('/user')->with('error', __('messages.user_has_data'));
+        }
+
+        if ($user->avatar && file_exists(public_path('uploads/avatar/'.$user->avatar))) {
+            unlink(public_path('uploads/avatar/'.$user->avatar));
         }
 
         $user->delete();

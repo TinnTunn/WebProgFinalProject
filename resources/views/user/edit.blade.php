@@ -27,6 +27,11 @@
             class="form-control @error('user_phone') is-invalid @enderror">
         @error('user_phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
 
+        <label for="user_address" class="form-label mt-3">{{ __('messages.address') }}</label>
+        <textarea name="user_address" id="user_address" rows="2" placeholder="{{ __('messages.address_placeholder') }}"
+            class="form-control @error('user_address') is-invalid @enderror">{{ old('user_address', $user->address) }}</textarea>
+        @error('user_address') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
         <label for="user_role" class="form-label mt-3">{{ __('messages.role') }}</label>
         <select name="user_role" id="user_role" class="form-select @error('user_role') is-invalid @enderror">
             @foreach (['pembeli', 'penjual', 'admin'] as $r)

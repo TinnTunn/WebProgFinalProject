@@ -42,6 +42,7 @@ class AuthController extends Controller
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:100|unique:users,email',
             'phone' => 'nullable|numeric|digits_between:9,15',
+            'address' => 'required|string|max:255',
             'password' => 'required|min:8|confirmed',
         ]);
 
@@ -49,6 +50,7 @@ class AuthController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'phone' => $request->phone,
+            'address' => $request->address,
             'password' => $request->password,
             'role' => 'pembeli',
         ]);

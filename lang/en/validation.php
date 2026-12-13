@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'current_password' => 'The current password is incorrect.',
+
     'custom' => [
         'menu_pickup_end' => [
             'after' => 'The pickup end time must be after the pickup start time and later than now.',
@@ -8,6 +10,15 @@ return [
     ],
 
     'attributes' => [
+        'address' => 'address',
+        'user_address' => 'address',
+        'profile_name' => 'name',
+        'profile_email' => 'email',
+        'profile_phone' => 'phone number',
+        'profile_address' => 'address',
+        'profile_photo' => 'profile photo',
+        'current_password' => 'current password',
+        'new_password' => 'new password',
         'menu_pickup_start' => 'pickup start time',
         'menu_pickup_end' => 'pickup end time',
         'store_name' => 'store name',
